@@ -26,6 +26,8 @@ set(LUAJIT_BIN ${CMAKE_BINARY_DIR}/sdl2-imgui)
 set(SDL_HIDAPI_LIBUSB ON)
 set(SDL_LIBSAMPLERATE OFF)
 
+set(MFX_BUILD_EXTRAS OFF)
+
 CPMAddPackage(NAME LuaJIT-GL
     GITHUB_REPOSITORY sonoro1234/LuaJIT-GL
     GIT_TAG main
@@ -121,3 +123,13 @@ if(UNIX)
         PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
         DESTINATION bin)
 endif(UNIX)
+
+if (${MFX_BUILD_EXTRAS})
+    add_library(mfx_extras SHARED extras/mfx_extras.c)
+    target_include_directories(mfx_extras PRIVATE "${LuaJIT-ImGui_SOURCE_DIR}/cimgui")
+    target_link_libraries(mfx_extras PRIVATE
+        cimgui_sdl SDL2
+    )
+    add_dependencies(mfx_extras cimgui_sdl)
+    INSTALL(TARGETS mfx_extras DESTINATION bin)
+endif(${MFX_BUILD_EXTRAS})
