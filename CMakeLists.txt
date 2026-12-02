@@ -19,7 +19,13 @@ set(IMPL_SDL ON)
 set(IMPL_SDL3 OFF)
 set(IMPL_OPENGL2 OFF)
 set(IMPL_OPENGL3 ON)
+
+if (${PREFIX_SYSTEM} STREQUAL "Windows")
+set(IMGUI_FREETYPE OFF)
+else()
 set(IMGUI_FREETYPE ON)
+endif()
+
 set(IMPL_EXTRAS ON)
 set(LUAJIT_BIN ${CMAKE_BINARY_DIR}/sdl2-imgui)
 
@@ -71,25 +77,27 @@ else()
     )
 endif()
 
-add_custom_target(luarocks_modules ALL
-    COMMAND ${LUAROCKS} install inspect
-    COMMAND ${LUAROCKS} install luasocket
-    COMMAND ${LUAROCKS} install rxi-json-lua
-    COMMAND ${LUAROCKS} install penlight
-    COMMAND ${LUAROCKS} install lua-path
-    COMMAND ${LUAROCKS} install lpeg
-    COMMAND ${LUAROCKS} install lua-llthreads2
-    COMMAND ${LUAROCKS} install ldoc
-    COMMAND ${LUAROCKS} install etlua
-    COMMAND ${LUAROCKS} install luasec ${OPENSSL_OPTS}
-    COMMAND ${LUAROCKS} install fun
-    COMMAND ${LUAROCKS} install markdown
-    COMMAND ${LUAROCKS} install argparse
-    COMMAND ${LUAROCKS} install environ
-    COMMAND ${LUAROCKS} install middleclass
-    COMMAND ${LUAROCKS} install lua-log
-    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-)
+IF(NOT ${PREFIX_SYSTEM} STREQUAL "Windows")
+    add_custom_target(luarocks_modules ALL
+        COMMAND ${LUAROCKS} install inspect
+        COMMAND ${LUAROCKS} install luasocket
+        COMMAND ${LUAROCKS} install rxi-json-lua
+        COMMAND ${LUAROCKS} install penlight
+        COMMAND ${LUAROCKS} install lua-path
+        COMMAND ${LUAROCKS} install lpeg
+        COMMAND ${LUAROCKS} install lua-llthreads2
+        COMMAND ${LUAROCKS} install ldoc
+        COMMAND ${LUAROCKS} install etlua
+        COMMAND ${LUAROCKS} install luasec ${OPENSSL_OPTS}
+        COMMAND ${LUAROCKS} install fun
+        COMMAND ${LUAROCKS} install markdown
+        COMMAND ${LUAROCKS} install argparse
+        COMMAND ${LUAROCKS} install environ
+        COMMAND ${LUAROCKS} install middleclass
+        COMMAND ${LUAROCKS} install lua-log
+        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    )
+endif()
 
 if(${PREFIX_SYSTEM} STREQUAL "Linux")
     set(APP_FILE "app.sh")
@@ -105,7 +113,9 @@ add_custom_target(add_app ALL
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
 )
 
-add_dependencies(luarocks_modules hererocks)
+IF(NOT ${PREFIX_SYSTEM} STREQUAL "Windows")
+    add_dependencies(luarocks_modules hererocks)
+endif()
 add_dependencies(add_app cimgui_sdl)
 add_dependencies(add_app hererocks)
 
