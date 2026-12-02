@@ -12,13 +12,26 @@ on:
     - main
 
   workflow_dispatch:
+    inputs:
+        do-build-windows:
+          type: boolean
+          default: true
+        do-build-macos:
+          type: boolean
+          default: true
+        do-build-ubuntu:
+          type: boolean
+          default: true
+        do-build-ubuntu-arm:
+          type: boolean
+          default: true
 
 jobs:
   build:
     strategy:
       matrix:
         # os: [macos-15, ubuntu-22.04, windows-2022]
-        os: [ubuntu-22.04-arm, macos-15, ubuntu-22.04]
+        os: [ubuntu-22.04-arm, macos-15, ubuntu-22.04, windows-2022]
         include:
           - os: macos-15
             out-dir-suffix: macos
@@ -26,8 +39,8 @@ jobs:
             out-dir-suffix: ubuntu-x86_64
           - os: ubuntu-22.04-arm
             out-dir-suffix: ubuntu-arm64
-          # - os: windows-2022
-          #   out-dir-suffix: windows
+          - os: windows-2022
+            out-dir-suffix: windows
 
     runs-on: ${{ matrix.os }}
 
