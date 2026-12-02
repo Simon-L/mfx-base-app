@@ -30,15 +30,15 @@ jobs:
   build:
     strategy:
       matrix:
-        # os: [macos-15, ubuntu-22.04, windows-2022]
-        os: [ubuntu-22.04-arm, macos-15, ubuntu-22.04, windows-2022]
+        # os: [ubuntu-22.04-arm, macos-15, ubuntu-22.04, windows-2022]
+        os: [windows-2022]
         include:
-          - os: macos-15
-            out-dir-suffix: macos
-          - os: ubuntu-22.04
-            out-dir-suffix: ubuntu-x86_64
-          - os: ubuntu-22.04-arm
-            out-dir-suffix: ubuntu-arm64
+          # - os: macos-15
+          #   out-dir-suffix: macos
+          # - os: ubuntu-22.04
+          #   out-dir-suffix: ubuntu-x86_64
+          # - os: ubuntu-22.04-arm
+          #   out-dir-suffix: ubuntu-arm64
           - os: windows-2022
             out-dir-suffix: windows
 
